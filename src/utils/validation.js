@@ -2,6 +2,7 @@ export const serviceOptions = [
   { value: "Hogar", label: "Internet para el hogar" },
   { value: "Negocio", label: "Internet para negocio" },
   { value: "Rural", label: "Conectividad en zona rural" },
+  { value: "Educación", label: "Internet para estudiantes o escuelas" },
   { value: "Otro", label: "Otra consulta" },
 ];
 
@@ -14,9 +15,9 @@ export const initialFormValues = {
   mensaje: "",
 };
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const namePattern = /^[\p{L}\s.'-]+$/u;
-const phonePattern = /^[+\d\s().-]+$/;
+const emailPattern = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
+const namePattern = /^[\p{L} .'-]+$/u;
+const phonePattern = /^[+\d ().-]+$/;
 
 export function validateField(name, rawValue) {
   const value = String(rawValue ?? "").trim();
@@ -37,6 +38,7 @@ export function validateField(name, rawValue) {
 
     case "telefono":
       if (!value) return "";
+      if (value.length > 24) return "El teléfono no puede superar 24 caracteres.";
       if (!phonePattern.test(value)) return "Usa números, espacios y los signos +, -, ( o ).";
       const digitos = value.replace(/\D/g, "");
       if (digitos.length < 7 || digitos.length > 15) return "El teléfono debe tener entre 7 y 15 dígitos.";
@@ -46,7 +48,7 @@ export function validateField(name, rawValue) {
       if (!value) return "Ingresa tu ciudad o distrito.";
       if (value.length < 2) return "La ubicación debe tener al menos 2 caracteres.";
       if (value.length > 80) return "La ubicación no puede superar 80 caracteres.";
-      if (!/[\p{L}]/u.test(value)) return "Ingresa una ciudad o distrito válido.";
+      if (!/\p{L}/u.test(value) || /[<>\p{Cc}]/u.test(value)) return "Ingresa una ciudad o distrito válido.";
       return "";
 
     case "servicio":
