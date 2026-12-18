@@ -1,0 +1,5 @@
+[
+  {"id":"1","nombre":"Essential","velocidad":150,"precio":79.9,"descripcion":"Para clases, series en HD y navegación diaria en 3 a 5 dispositivos.","tipo":"Hogar"},
+  {"id":"2","nombre":"Advanced","velocidad":350,"precio":119.9,"descripcion":"Para teletrabajo, videojuegos y streaming en 4K en 6 a 12 dispositivos.","tipo":"Hogar"},
+  {"id":"3","nombre":"Business","velocidad":600,"precio":199.9,"descripcion":"Para oficinas y comercios que usan servicios en la nube, cámaras y puntos de venta.","tipo":"Negocio"}
+]
