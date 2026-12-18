@@ -1,6 +1,7 @@
+import { endpointPlanes } from "./endpoint.js";
 import { normalizarPlan } from "../utils/plan.js";
 
-const endpoint = import.meta.env?.VITE_PLANES_URL?.trim() || "/api/planes";
+const endpoint = endpointPlanes(import.meta.env?.VITE_PLANES_URL);
 export const modoLocal = endpoint === "/api/planes";
 
 export function crearCliente(url) {
