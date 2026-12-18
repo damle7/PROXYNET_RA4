@@ -323,7 +323,9 @@ section[id] {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #d3dccd;
+    color: #fff;
+    background: rgba(9, 11, 9, .62);
+    box-shadow: 0 0 10px 5px rgba(9, 11, 9, .62);
     font-size: 9px;
     letter-spacing: 1.5px;
 }

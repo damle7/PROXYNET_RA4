@@ -23,20 +23,20 @@ export default function SubpageHero({ backTo, backText, eyebrow, title, accent, 
             <>
               <div className="network-ring ring-one"></div>
               <div className="network-ring ring-two"></div>
-              <span className="business-symbol">N<span>.</span></span>
+              <span className="business-symbol" aria-hidden="true">N<span>.</span></span>
             </>
           ) : visual.kind === "orbit" ? (
             <>
               <div className="orbit orbit-one"></div>
               <div className="orbit orbit-two"></div>
-              <span className="remote-icon">⌁</span>
+              <span className="remote-icon" aria-hidden="true">⌁</span>
             </>
           ) : (
             <>
               <div className="signal"></div>
               <div className="signal signal-two"></div>
               <div className="signal signal-three"></div>
-              <span className="visual-icon">⚡</span>
+              <span className="visual-icon" aria-hidden="true">⚡</span>
             </>
           )}
           <div className="floating-label label-bottom">
