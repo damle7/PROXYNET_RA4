@@ -3,11 +3,23 @@ import { Outlet, useLocation } from "react-router-dom";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 
+const titulos = {
+  "/": "Internet para tu hogar y negocio", "/planes": "Planes de internet",
+  "/hogar": "Hogar y educación", "/negocios": "Negocios",
+  "/cobertura": "Cobertura", "/admin": "Administración",
+};
+
 function ScrollManager() {
   const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
+    document.title = (titulos[pathname] ?? "Inicio") + " · PROXYNET";
     const timeout = window.setTimeout(() => {
+      const destino = document.getElementById(hash.slice(1)) || document.getElementById("contenido");
+      if (destino && (hash || key !== "default")) {
+        if (!destino.hasAttribute("tabindex")) destino.tabIndex = -1;
+        destino.focus({ preventScroll: true });
+      }
       if (hash) {
         document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
       } else {

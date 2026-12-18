@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import ActionPanel from "../components/ActionPanel";
 import InfoCard from "../components/InfoCard";
 import Reveal from "../components/Reveal";
@@ -24,7 +25,7 @@ export default function HogarPage() {
         description="Diseñamos una conectividad residencial estable, pensada para hogares donde varias personas trabajan, estudian y consumen contenido al mismo tiempo."
         actions={[
           { to: "/#planes", label: "Ver planes hogar" },
-          { to: "/#contacto", label: "Consultar disponibilidad", variant: "ghost" },
+          { to: "/cobertura#consulta-zona", label: "Consultar cobertura", variant: "ghost" },
         ]}
         visual={{ kind: "signal", className: "visual-home", number: "MODO RESIDENCIAL · 01", label: "ESTABILIDAD MULTI-DISPOSITIVO" }}
       />
@@ -60,8 +61,29 @@ export default function HogarPage() {
             description="Revisa las tarifas referenciales o envíanos tu distrito para identificar la mejor tecnología disponible."
             features={["Tarifas mensuales según el plan", "Asesoría según tamaño de vivienda", "Evaluación de cobertura sin compromiso"]}
             primary={{ to: "/#planes", label: "Comparar planes hogar" }}
-            secondary={{ to: "/#contacto", label: "Solicitar evaluación" }}
+            secondary={{ to: "/?servicio=Hogar&motivo=instalacion#contact-form", label: "Solicitar instalación" }}
           />
+        </div>
+      </section>
+
+      <section className="section" id="educacion">
+        <SectionHeading
+          eyebrow="03 — CONECTIVIDAD PARA LA EDUCACIÓN"
+          title="Estudiar en casa"
+          mutedTitle="o en la escuela."
+          description="Si representas a una familia o a una escuela rural, indica el distrito y cuántas personas se conectarían a la vez. Omite los nombres de los estudiantes."
+        />
+        <div className="info-grid">
+          <InfoCard eyebrow="ODS 4 · EDUCACIÓN DE CALIDAD" title="Acceso a clases">
+            Para estudiar desde casa, considera cuántas videollamadas coinciden y si necesitas descargar materiales o enviar tareas.
+          </InfoCard>
+          <InfoCard eyebrow="ODS 9 · INFRAESTRUCTURA" title="Escuelas rurales">
+            Una evaluación del acceso a la red permite comparar la fibra con enlaces inalámbricos para conectar las aulas.
+          </InfoCard>
+          <InfoCard eyebrow="SOLICITUD EDUCATIVA" title="Cuéntanos tu caso">
+            Elige la opción educativa para que el equipo identifique tu solicitud.
+            <Link className="cliente-enlace" to="/?servicio=Educaci%C3%B3n#contact-form">Solicitar internet para educación</Link>
+          </InfoCard>
         </div>
       </section>
     </>

@@ -1,4 +1,4 @@
-import ActionPanel from "../components/ActionPanel";
+import CoverageForm from "../components/CoverageForm";
 import InfoCard from "../components/InfoCard";
 import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeading";
@@ -21,9 +21,9 @@ export default function CoberturaPage() {
         eyebrow="03 / ZONAS POR EVALUAR"
         title="Más lugares."
         accent="Más oportunidades."
-        description="Identifica qué zonas cuentan con señal estable y dónde realizamos una evaluación técnica previa."
+        description="Consulta la cobertura referencial de tu distrito. La disponibilidad en cada dirección requiere una evaluación técnica."
         actions={[
-          { to: "/#contacto", label: "Evaluar mi dirección" },
+          { to: "/cobertura#consulta-zona", label: "Consultar mi distrito" },
           { to: "/#planes", label: "Ver planes disponibles", variant: "ghost" },
         ]}
         visual={{ kind: "orbit", className: "visual-remote", number: "MAPA DE SEÑAL · 03", label: "EXPANSIÓN DE RED ACTIVA" }}
@@ -31,7 +31,7 @@ export default function CoberturaPage() {
       <Ticker items={["ZONAS URBANAS DE ALTA ESTABILIDAD", "RED EN EXPANSIÓN CONTINUA", "EVALUACIÓN TÉCNICA POR UBICACIÓN", "SOLUCIONES HÍBRIDAS Y SATELITALES"]} />
 
       <section className="section">
-        <SectionHeading eyebrow="01 — ESTADO DE INFRAESTRUCTURA" title="Intensidad y estabilidad" mutedTitle="por sector." description="Clasificamos las zonas según densidad de red, latencia promedio y facilidad de despliegue." />
+        <SectionHeading eyebrow="01 — COBERTURA REFERENCIAL" title="Intensidad y estabilidad" mutedTitle="por sector." description="Estos ejemplos de Lambayeque ilustran los tres resultados posibles de la consulta. Los datos son de demostración." />
         <div className="info-grid">
           <InfoCard eyebrow="● SEÑAL ÓPTIMA · ZONA FUERTE" title="Núcleos urbanos y ejes comerciales">Chiclayo Cercado, Santa Victoria, Pimentel urbano y José Leonardo Ortiz presentan mayor capacidad instalada.</InfoCard>
           <InfoCard eyebrow="● SEÑAL ESTABLE · ZONA CONSOLIDADA" title="Urbanizaciones y distritos conectados">La Victoria, Lambayeque ciudad, Reque y Monsefú cuentan con cobertura continua y rendimiento estable.</InfoCard>
@@ -53,15 +53,7 @@ export default function CoberturaPage() {
               </div>
             ))}
           </Reveal>
-          <ActionPanel
-            eyebrow="VERIFICACIÓN DE ZONA"
-            index="PN / COBERTURA"
-            title="¿Tu distrito no aparece en la lista?"
-            description="Déjanos tu distrito o referencia de ubicación para priorizar la revisión técnica de tu zona."
-            features={["Respuesta referencial de disponibilidad", "Opciones para hogar, negocio y zona rural", "Sin compromiso previo de contratación"]}
-            primary={{ to: "/#contacto", label: "Consultar mi ubicación" }}
-            secondary={{ to: "/#servicios", label: "Ver todos los servicios" }}
-          />
+          <CoverageForm />
         </div>
       </section>
     </>

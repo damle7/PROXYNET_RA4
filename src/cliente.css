@@ -1,0 +1,61 @@
+#contact-form,
+#consulta-zona,
+#educacion {
+    min-width: 0;
+    scroll-margin-top: 100px;
+    overflow-wrap: anywhere;
+}
+
+#contact-form fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+#contact-form .form-disclaimer {
+    color: #b8c1b1;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#contact-form button:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+#contact-form select:disabled {
+    color: var(--text);
+    opacity: 1;
+}
+
+:is(#contact-form, #consulta-zona) :is(input, textarea)::placeholder {
+    color: #a2ab9a;
+}
+
+:is(#contact-form, #consulta-zona) :is(input, textarea, select):focus-visible,
+.cliente-enlace:focus-visible,
+.cliente-resultado:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+.cliente-enlace {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    line-height: 1.6;
+}
+
+.cliente-resultado .form-alert {
+    margin: 18px 0 0;
+}
+
+.cliente-resultado code {
+    display: block;
+    color: var(--green-soft);
+    margin-top: 5px;
+    user-select: all;
+}

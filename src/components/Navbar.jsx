@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 const links = [
@@ -10,24 +10,29 @@ const links = [
 ];
 
 export default function Navbar() {
+  const toggle = useRef(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const closeOnEscape = (event) => {
-      if (event.key === "Escape") setOpen(false);
+      if (open && event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, []);
+  }, [open]);
 
   return (
     <header className="navbar">
-      <Link to="/" className="brand" aria-label="PROXYNET, ir al inicio">
-        <span className="brand-symbol">P<span>.</span></span>
+      <Link to="/" className="brand" title="Ir al inicio">
+        <span className="brand-symbol" aria-hidden="true">P<span>.</span></span>
         <span>PROXYNET</span>
       </Link>
 
       <button
+        ref={toggle}
         className="menu-toggle"
         type="button"
         aria-label={open ? "Cerrar menú" : "Abrir menú"}

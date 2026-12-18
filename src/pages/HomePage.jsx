@@ -54,7 +54,7 @@ export default function HomePage({ catalogo, selectedPlan, onSelectPlan, onClear
             eyebrow="02 — ENCUENTRA TU PLAN"
             title="Internet a tu"
             mutedTitle="manera."
-            description="Opciones pensadas para distintas necesidades. Elige un plan y solicita una cotización."
+            description="Elige un plan para solicitar la instalación. También puedes consultar la cobertura antes de decidir."
           />
           <div className="billing-note"><span className="status-dot"></span>PLANES DE DEMOSTRACIÓN · PRECIOS REFERENCIALES</div>
           <Catalogo catalogo={catalogo} onSelectPlan={onSelectPlan} />
@@ -94,10 +94,14 @@ export default function HomePage({ catalogo, selectedPlan, onSelectPlan, onClear
             <p>Cuéntanos dónde necesitas internet. Te ayudaremos a identificar la solución que mejor se adapte a tus necesidades.</p>
             <div className="contact-detail">
               <span className="contact-detail-icon" aria-hidden="true">↗</span>
-              <div><strong>Una consulta, sin complicaciones.</strong><p>Completa el formulario para preparar tu solicitud.</p></div>
+              <div>
+                <strong>Solicita la instalación con o sin plan.</strong>
+                <p><Link className="cliente-enlace" to="/cobertura#consulta-zona">Consultar cobertura por distrito</Link></p>
+                <p><Link className="cliente-enlace" to="/hogar#educacion">Internet para estudiantes y escuelas rurales</Link></p>
+              </div>
             </div>
           </Reveal>
-          <ContactForm key={selectedPlan?.id ?? "sin-plan"} selectedPlan={selectedPlan} onClearPlan={onClearPlan} />
+          <ContactForm catalogo={catalogo} selectedPlan={selectedPlan} onClearPlan={onClearPlan} />
         </div>
       </section>
 

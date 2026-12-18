@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <Link to="/" className="brand">
-        <span className="brand-symbol">P<span>.</span></span>
+        <span className="brand-symbol" aria-hidden="true">P<span>.</span></span>
         <span>PROXYNET</span>
       </Link>
       <p>Conectividad pensada para avanzar.</p>

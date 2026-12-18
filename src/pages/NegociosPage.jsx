@@ -23,7 +23,7 @@ export default function NegociosPage() {
         accent="Siempre avanzando."
         description="Infraestructura de conectividad para oficinas, comercios y equipos de trabajo que no pueden detener sus operaciones."
         actions={[
-          { to: "/#contacto", label: "Solicitar cotización" },
+          { to: "/?servicio=Negocio&motivo=instalacion#contact-form", label: "Solicitar instalación" },
           { to: "/planes", label: "Ver catálogo de planes", variant: "ghost" },
         ]}
         visual={{ kind: "business", className: "visual-business", number: "MODO EMPRESARIAL · 02", label: "CONTINUIDAD OPERATIVA · SLA" }}
@@ -59,7 +59,7 @@ export default function NegociosPage() {
             title="Impulsa la red de tu empresa"
             description="Cada negocio tiene requerimientos distintos según su rubro y número de colaboradores."
             features={["Cotización según los equipos de tu negocio", "Visita técnica y evaluación previa", "Configuración para múltiples equipos"]}
-            primary={{ to: "/#contacto", label: "Cotizar para mi negocio" }}
+            primary={{ to: "/?servicio=Negocio#contact-form", label: "Cotizar para mi negocio" }}
             secondary={{ to: "/planes", label: "Ver comparativa de planes" }}
           />
         </div>

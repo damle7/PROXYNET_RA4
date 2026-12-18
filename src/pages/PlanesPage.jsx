@@ -12,7 +12,7 @@ export default function PlanesPage({ catalogo, onSelectPlan }) {
         eyebrow="CATÁLOGO DE CONECTIVIDAD"
         title="Planes claros."
         accent="Rendimiento real."
-        description="Compara velocidades y precios mensuales. Elige un plan para preparar tu consulta."
+        description="Compara velocidades y precios mensuales. Elige un plan para solicitar la instalación."
         actions={[
           { to: "#comparativa", label: "Comparar planes" },
           { to: "/admin", label: "Administrar planes", variant: "ghost" },
@@ -26,7 +26,7 @@ export default function PlanesPage({ catalogo, onSelectPlan }) {
       <section className="section" id="comparativa">
         <SectionHeading eyebrow="02 — ESPECIFICACIONES" title="Comparativa" mutedTitle="técnica." description="Revisa la velocidad y el costo de cada opción." />
         {planes.length > 0 && !cargando && !error ? (
-          <div className="table-wrapper">
+          <div className="table-wrapper" tabIndex={0} role="region" aria-label="Comparativa desplazable">
             <table className="specs-table" aria-label="Comparación de planes">
               <thead><tr><th scope="col">Plan</th><th scope="col">Servicio</th><th scope="col">Velocidad</th><th scope="col">Precio mensual</th></tr></thead>
               <tbody>

@@ -1006,7 +1006,7 @@ section[id] {
 }
 
 .contact-form input::placeholder {
-    color: #71796b;
+    color: #a1aa9c;
 }
 
 .contact-form input:focus,
@@ -1133,7 +1133,7 @@ section[id] {
     justify-content: space-between;
     gap: 15px;
     border-top: 1px solid var(--line);
-    color: #777f70;
+    color: #a1aa9c;
     font-size: 9px;
     letter-spacing: 1px;
 }
@@ -1702,7 +1702,7 @@ section[id] {
 }
 
 .contact-form textarea::placeholder {
-    color: #71796b;
+    color: #a1aa9c;
 }
 
 .contact-form textarea:focus {
@@ -1895,4 +1895,14 @@ section[id] {
 }
 @media (max-width: 380px) {
   .plan-numeros { grid-template-columns: 1fr; gap: 0; }
+  .hero h1 { font-size: min(15.6vw, 60px); letter-spacing: -.06em; }
+  .section-heading h2 { font-size: min(10.5vw, 40px); overflow-wrap: anywhere; }
 }
+
+.ticker { position:relative; }
+.ticker-track.pausada { animation-play-state:paused; }
+.ticker-toggle { position:absolute; right:10px; top:50%; transform:translateY(-50%); z-index:1;
+  border-radius:50%; width:36px; height:36px; font-weight:700; color:var(--green); background:#11160c; }
+.ticker-toggle:focus-visible { outline:3px solid #11160c; outline-offset:2px; }
+.table-wrapper:focus-visible, .pn-ticket summary:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+@media(prefers-reduced-motion: reduce) { .ticker-toggle { display:none; } }
