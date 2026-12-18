@@ -1,0 +1,195 @@
+/* Extiende la paleta, los botones y el editor del catálogo de PROXYNET. */
+.admin :is(input, select, textarea, button) { border-color: #697661; }
+.admin :is(button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.admin :is(button, input, textarea, select) { min-width: 0; max-width: 100%; }
+.admin :is(input, textarea, select) { color-scheme: dark; }
+.admin :is(input, textarea)::placeholder { color: #abb3a7; }
+.admin button:disabled { cursor: default; }
+.admin .button-green { background: var(--green); border-color: var(--green); color: var(--bg); }
+.admin .button-green:hover:not(:disabled) { background: var(--green-soft); }
+.admin .eyebrow { color: var(--green); }
+.admin h1 { margin-top: 8px; font-weight: 500; }
+.admin h2 { font-weight: 500; letter-spacing: -.035em; }
+.admin .admin-ok, .admin [role=alert] { padding-block: 12px; font-size: 15px; }
+.admin .back-link { margin: 0; }
+
+/* Acceso */
+.pn-access {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(28px, 7vw, 90px);
+  align-items: center;
+  padding-block: clamp(46px, 8vw, 100px);
+}
+.pn-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.pn-cover h1 { margin-bottom: 16px; }
+.pn-cover h1 span { display: block; }
+.pn-cover p { max-width: 370px; color: #b8c0b0; }
+.pn-lockup {
+  width: 118px;
+  height: 118px;
+  margin: 0 0 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #b7ff4538;
+  background: radial-gradient(circle, #b7ff451c 0%, transparent 70%);
+  position: relative;
+}
+.pn-lockup::before, .pn-lockup::after {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border: 1px solid #b7ff4566;
+  border-radius: 50%;
+}
+.pn-lockup::after {
+  inset: 17% 0 0 83%;
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  box-shadow: 0 0 12px #b7ff4580;
+}
+.pn-lockup b {
+  display: grid;
+  grid-auto-flow: column;
+  place-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--bg);
+  font: 700 28px var(--display);
+}
+.pn-lockup b span { color: #496024; }
+.pn-login {
+  min-width: 0;
+  background: linear-gradient(140deg, #151d12, var(--surface) 52%);
+  border: 1px solid #394332;
+  padding: clamp(22px, 4vw, 44px);
+  border-radius: 8px;
+}
+.pn-login h2 { font-size: clamp(27px, 3.4vw, 36px); }
+.pn-login label { margin: 0 0 6px; }
+.pn-login input { width: 100%; min-height: 48px; }
+.pn-login .button-green { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 51px; margin-top: 24px; }
+.pn-login form, .pn-login .pn-notice, .pn-login .back-link { margin-top: 24px; }
+.pn-password { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pn-password button { background: transparent; padding: 0; color: var(--green); border: none; font-size: 13px; }
+.pn-password label { margin: 0; }
+.pn-login .pn-notice { background: #271814; border-left: 2px solid #ffa99c; padding-inline: 14px; }
+
+/* Resumen de actividad */
+.pn-top, .pn-top > div, .pn-pages { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.pn-top { justify-content: space-between; margin-bottom: 36px; }
+.pn-top > div { color: #b8c0b0; font-size: 14px; }
+.pn-panel { padding-top: 30px; }
+.pn-metrics {
+  margin: 32px 0 44px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.pn-metrics button {
+  background: var(--surface);
+  color: #c4ccbf;
+  padding: 18px;
+  font-weight: 500;
+  text-align: left;
+  position: relative;
+  border-color: #535f4b;
+}
+.pn-metrics strong {
+  display: block;
+  color: var(--text);
+  font: 500 clamp(30px, 3.5vw, 42px)/1.2 var(--display);
+  margin-top: 12px;
+}
+.pn-metrics button[aria-pressed=true] {
+  border-color: var(--green);
+  background: #192414;
+  color: var(--green);
+}
+.pn-metrics button[aria-pressed=true] strong { color: inherit; }
+.pn-mark { position: absolute; right: 16px; bottom: 16px; font-size: 17px; }
+.pn-tools h2 { flex: 1 1 auto; font-size: clamp(23px, 3vw, 31px); }
+.pn-tools input { width: min(300px, 100%); }
+.admin-list h3 { color: var(--text); font: 500 24px/1.25 var(--display); }
+.pn-tickets { list-style: none; }
+.pn-ticket { padding: 0 22px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; margin-top: 12px; }
+.pn-ticket summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) 126px 22px;
+  gap: 20px;
+  align-items: center;
+  list-style: none;
+  padding: 18px 0;
+  cursor: pointer;
+}
+.pn-ticket summary::-webkit-details-marker { display: none; }
+.pn-ticket-title strong { display: block; line-height: 1.4; font-size: 17px; font-weight: 600; }
+.pn-ticket-title :is(time, span), .pn-detail dt { color: #b2bdab; font-size: 14px; }
+.pn-status { justify-self: start; font-size: 13px; font-weight: 600; border-radius: 20px; padding: 2px 12px; }
+.pn-status.pendiente { color: #ffe0a2; background: #392e15; }
+.pn-status.atendida { color: #c7fe7e; background: #283c16; }
+.pn-status.rechazada { color: #ffb9b0; background: #48221d; }
+.pn-chevron { color: var(--green); align-self: center; text-align: center; font-size: 22px; }
+.pn-ticket[open] .pn-chevron { transform: rotate(180deg); }
+.pn-ticket[open], .pn-ticket:hover { border-color: #697661; }
+.pn-detail { display: grid; grid-template-columns: minmax(0,1fr) 230px; gap: 30px; padding: 23px 0; border-top: 1px solid var(--line); }
+.pn-detail dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 20px; }
+.pn-detail dl > div:last-child { grid-column: 1/-1; }
+.pn-detail dd { white-space: pre-wrap; line-height: 1.5; }
+.pn-detail dl > div:nth-last-child(2) dd { color: #bcc3b8; font-size: 14px; }
+.pn-detail select, .pn-detail button { width: 100%; margin-top: 6px; }
+.pn-pages { justify-content: center; margin-top: 24px; }
+.pn-empty { background: var(--surface); padding: 30px 20px; border-radius: 6px; color: #bbc5b4; text-align: center; }
+
+@media (max-width: 880px) {
+  .pn-metrics button { padding: 14px 10px; font-size: 14px; }
+  .pn-tools h2 { flex-basis: 100%; }
+  .pn-tools input { flex: 1 1 auto; }
+  .pn-detail { grid-template-columns: 1fr; }
+  .pn-detail form { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .pn-detail :is(label, button) { flex: 1 1 180px; margin: 0; }
+  .pn-detail form p { width: 100%; }
+}
+@media (max-width: 740px) {
+  .pn-access { grid-template-columns: 1fr; max-width: 510px; }
+  .pn-cover h1 span { display: inline; }
+  .pn-cover p { max-width: none; font-size: 15px; }
+  .pn-lockup { display: none; }
+  .pn-top, .pn-top > div { width: 100%; gap: 10px; justify-content: space-between; }
+  .pn-metrics { margin: 24px 0; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; }
+  .pn-metrics button { grid-column: span 2; font-size: 13px; padding: 12px 8px; }
+  .pn-metrics button:nth-last-child(-n+2) { grid-column: span 3; }
+  .pn-metrics strong { margin-top: 5px; font-size: 28px; }
+  .pn-mark { right: 10px; bottom: 10px; }
+  .pn-ticket { padding: 0 14px; }
+  .pn-ticket summary { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .pn-ticket-title:nth-child(2) { grid-row: 2; }
+  .pn-ticket-title strong { font-size: 16px; }
+  .pn-chevron { justify-self: end; }
+  .pn-status { grid-area: 1 / 2; padding: 2px 9px; }
+  .pn-detail dl { grid-template-columns: 1fr; }
+  .admin :is(input, select, textarea) { font-size: 16px; }
+}
+@media (max-width: 440px) {
+  .pn-tools input { min-width: 100%; }
+  .pn-tools button { flex: 1; }
+  .pn-metrics { grid-template-columns: 1fr 1fr; }
+  .pn-metrics button, .pn-metrics button:nth-last-child(-n+2) { grid-column: span 1; }
+  .pn-metrics button:last-child { grid-area: auto / 1 / auto / -1; display: flex; align-items: center; gap: 18px; }
+  .pn-metrics button:last-child strong { margin: 0; }
+  .pn-metrics button:last-child .pn-mark { inset: 50% 10px auto auto; transform: translateY(-50%); }
+  .admin-list li { grid-template-columns: minmax(0,1fr); }
+  .admin-list .admin-actions { grid-column: auto; }
+}
